@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Orders</title>
+    <link rel="stylesheet" href="admin.css">
+    <script>
+        (function () {
+            try {
+                if (sessionStorage.getItem("adminSession") !== "true") {
+                    window.location.replace("login.html");
+                }
+            } catch (e) {
+                window.location.replace("login.html");
+            }
+        })();
+    </script>
+</head>
+<body class="orders-page">
+
+<div class="admin-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>STORE ADMIN</h2>
+
+        <nav>
+            <a href="index.html" class="store-link">View Store</a>
+            <a href="admin.html#dashboard">Product Management</a>
+            <a href="admin.html#branding">Store Branding</a>
+            <a href="admin.html#products">Products</a>
+            <a href="admin.html#payments">Payment Settings</a>
+            <a href="orders.html" class="active">Orders</a>
+            <a href="#" data-email-template-open>Email Templates</a>
+            <a href="#" id="logoutLink">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Customer Orders</h1>
+                <p>Review and manage your customer orders here.</p>
+                <p id="dailySalesSummary" style="font-weight:bold; color:#23864b; margin-top:8px;"></p>
+            </div>
+        </header>
+
+        <!-- ORDER MANAGEMENT -->
+        <section id="orders">
+
+            <div class="section-heading">
+                <h2>All Orders</h2>
+            </div>
+
+            <div class="order-actions">
+                <label>
+                    <input type="checkbox" id="selectAllOrders">
+                    Select All
+                </label>
+
+                <button type="button" id="deleteSelectedOrders" class="danger-button">
+                    Delete Selected
+                </button>
+            </div>
+
+            <div id="ordersList" class="orders-list">
+                <p class="empty-message">Loading orders...</p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="email-templates.js"></script>
+<script src="email-template-editor.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>
